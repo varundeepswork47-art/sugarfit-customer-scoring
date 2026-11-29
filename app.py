@@ -22,7 +22,12 @@ def get_bundles():
 bundles = get_bundles()
 missing = [s for s, b in bundles.items() if b is None]
 if missing:
-    st.error(f"Model files missing for {missing}. Run `python train_model.py` and commit the `models/` folder.")
+    st.error(f"Model files missing for {missing}.")
+    st.markdown("Expected files: " + ", ".join(f"`{s}_model.joblib`" for s in config.SEGMENTS))
+    st.code(f"Looking in: {config.MODEL_DIR.resolve()}")
+    found = sorted(p.name for p in config.BASE_DIR.rglob("*") if p.is_file() and not p.name.startswith(".")
+                   and "__pycache__" not in str(p))
+    st.code("Files found in the app: " + ", ".join(found))
     st.stop()
 
 

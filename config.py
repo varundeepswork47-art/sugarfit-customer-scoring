@@ -2,8 +2,16 @@
 from pathlib import Path
 
 BASE_DIR = Path(__file__).parent
-DATA_DIR = BASE_DIR / "data"
-MODEL_DIR = BASE_DIR / "models"
+
+
+def _folder_or_root(name: str) -> Path:
+    """Use <repo>/<name>/ if that folder exists, otherwise look right next to the code (flat repo)."""
+    d = BASE_DIR / name
+    return d if d.is_dir() else BASE_DIR
+
+
+DATA_DIR = _folder_or_root("data")
+MODEL_DIR = _folder_or_root("models")
 
 DEV_FILE = DATA_DIR / "sf_dev_5000_labeled.csv"
 
