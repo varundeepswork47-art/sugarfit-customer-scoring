@@ -1,0 +1,12 @@
+{
+  "diabetes_t2": {
+    "n_members": 3049,
+    "renewal_auc_holdout": 0.874,
+    "upsell_auc_holdout": 0.744
+  },
+  "prediabetes": {
+    "n_members": 1951,
+    "renewal_auc_holdout": 0.882,
+    "upsell_auc_holdout": 0.665
+  }
+}
