@@ -45,16 +45,14 @@ with st.expander("How are the scores calculated?", expanded=False):
         f"- Churn risk = 1 - renewal_score (weight {w['risk']:.0%})\n"
         f"- Urgency = fewer days to renewal scores higher; 0 at {config.URGENCY_WINDOW_DAYS}+ days (weight {w['urgency']:.0%})\n"
         f"- Plan value = plan price, ranked within the file (weight {w['value']:.0%})\n"
-        f"- Upsell chance = renewal_score x upsell_score (weight {w['upsell']:.0%})\n\n"
-        "The weights are business judgement, not model output; change them in `config.py`. "
-        "The ranking is one of the four columns added to your file (1 = call first)."
+        f"- Upsell chance = renewal_score x upsell_score (weight {w['upsell']:.0%})"
     )
 
 uploaded = st.file_uploader("Upload member list (CSV or Excel)", type=["csv", "xlsx", "xls"])
 if uploaded is None:
     for k in ("scored", "result", "sig"):
         st.session_state.pop(k, None)
-    st.info("Upload a file, e.g. `sf_sample_50.csv` or `sf_recruiter_1200_unlabeled.csv`.")
+    st.info("Upload a file, e.g. `sf_recruiter_1200_unlabeled.csv`.")
     st.stop()
 
 sig = (uploaded.name, uploaded.size)
